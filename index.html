@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAVOME | Simulación académica</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f2f5f3;
+ font-family:Arial,sans-serif;color:#24352d;
+}
+header{
+ background:#145b42;color:white;
+ padding:24px 18px;text-align:center;
+}
+header h1{margin:0;font-size:28px}
+header p{margin:7px 0 0;font-size:12px}
+main{
+ max-width:480px;margin:25px auto;padding:0 16px;
+}
+.card{
+ background:white;border-radius:14px;
+ padding:22px;box-shadow:0 3px 14px #0001;
+}
+h2{color:#145b42;font-size:21px}
+label{display:block;margin:16px 0 7px;font-weight:bold}
+input{
+ width:100%;padding:13px;border:1px solid #cbd5ce;
+ border-radius:8px;font-size:16px;
+}
+button{
+ width:100%;padding:14px;border:0;
+ border-radius:8px;color:white;font-weight:bold;
+ font-size:15px;margin-top:13px;
+}
+.consultar,.guardar{background:#176b4d}
+.cancelar{background:#a52c36}
+.datos{
+ display:none;background:#f2f7f3;
+ padding:15px;border-radius:9px;margin-top:18px;
+}
+.dato{padding:9px 0;border-bottom:1px solid #dce5df}
+.aviso{
+ margin-top:20px;padding:12px;
+ background:#fff4d8;border:1px solid #e8d49c;
+ border-radius:8px;font-size:12px;text-align:center;
+}
+footer{
+ text-align:center;font-size:11px;
+ color:#59675e;padding:20px;
+}
+#mensaje{margin-top:15px;text-align:center;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BAVOME</h1>
+<p>PORTAL DE DEMOSTRACIÓN ACADÉMICA</p>
+</header>
+
+<main>
+<div class="card">
+<h2>Consulta de expediente</h2>
+<p>Ingresa un contrato de prueba para consultar sus datos.</p>
+
+<label>Número de contrato</label>
+<input id="contrato" placeholder="Ej. DEMO-001">
+
+<button class="consultar" onclick="consultar()">
+Consultar expediente
+</button>
+
+<div class="datos" id="datos">
+<h3>Datos ilustrativos del expediente</h3>
+<div class="dato"><b>Nombre:</b> <span id="nombre"></span></div>
+<div class="dato"><b>Contrato:</b> <span id="folio"></span></div>
+<div class="dato"><b>Monto ilustrativo:</b> <span id="monto"></span></div>
+<div class="dato"><b>Plazo:</b> <span id="plazo"></span></div>
+
+<p><b>Cuenta de destino:</b> Cuenta ficticia de demostración</p>
+<p><b>Institución:</b> Banco de ejemplo</p>
+
+<button class="guardar" onclick="guardar()">
+Guardar consulta de demostración
+</button>
+<button class="cancelar" onclick="cancelar()">
+Cancelar
+</button>
+</div>
+
+<div id="mensaje"></div>
+
+<div class="aviso">
+<b>SIMULACIÓN ACADÉMICA</b><br>
+Esta página es un ejercicio educativo. No representa
+una institución bancaria real, no recibe depósitos,
+no procesa desembolsos ni genera trámites financieros.
+Todos los datos son ficticios.
+</div>
+</div>
+</main>
+
+<footer>
+BAVOME · Proyecto educativo de demostración
+</footer>
+
+<script>
+const contratos={
+ "DEMO-001":{
+  nombre:"Juan Pérez López",
+  monto:"$70,000.00",
+  plazo:"24 meses"
+ },
+ "DEMO-002":{
+  nombre:"María Torres García",
+  monto:"$50,000.00",
+  plazo:"18 meses"
+ },
+ "DEMO-003":{
+  nombre:"Pedro Ramírez Soto",
+  monto:"$100,000.00",
+  plazo:"36 meses"
+ }
+};
+
+function consultar(){
+ const folio=document.getElementById("contrato").value.trim().toUpperCase();
+ const registro=contratos[folio];
+ const datos=document.getElementById("datos");
+ const mensaje=document.getElementById("mensaje");
+
+ datos.style.display="none";
+ mensaje.textContent="";
+
+ if(!registro){
+  mensaje.textContent="Contrato de demostración no encontrado.";
+  return;
+ }
+
+ document.getElementById("nombre").textContent=registro.nombre;
+ document.getElementById("folio").textContent=folio;
+ document.getElementById("monto").textContent=registro.monto;
+ document.getElementById("plazo").textContent=registro.plazo;
+ datos.style.display="block";
+}
+
+function guardar(){
+ document.getElementById("mensaje").textContent=
+ "Consulta guardada en esta demostración. No se realizó ninguna operación bancaria.";
+}
+
+function cancelar(){
+ document.getElementById("mensaje").textContent=
+ "Trámite cancelado en la simulación. No existe una retención bancaria real.";
+ document.getElementById("datos").style.display="none";
+}
+</script>
+
+</body>
+</html>
