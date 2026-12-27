@@ -1,10 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BAVOME | Simulación académica</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -33,7 +35,7 @@ input{
 button{
  width:100%;padding:14px;border:0;
  border-radius:8px;color:white;font-weight:bold;
- font-size:15px;margin-top:13px;
+ font-size:15px;margin-top:13px;cursor:pointer;
 }
 .consultar,.guardar{background:#176b4d}
 .cancelar{background:#a52c36}
@@ -54,6 +56,7 @@ footer{
 #mensaje{margin-top:15px;text-align:center;font-weight:bold}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -63,6 +66,7 @@ footer{
 
 <main>
 <div class="card">
+
 <h2>Consulta de expediente</h2>
 <p>Ingresa un contrato de prueba para consultar sus datos.</p>
 
@@ -74,7 +78,9 @@ Consultar expediente
 </button>
 
 <div class="datos" id="datos">
+
 <h3>Datos ilustrativos del expediente</h3>
+
 <div class="dato"><b>Nombre:</b> <span id="nombre"></span></div>
 <div class="dato"><b>Contrato:</b> <span id="folio"></span></div>
 <div class="dato"><b>Monto ilustrativo:</b> <span id="monto"></span></div>
@@ -86,24 +92,28 @@ Consultar expediente
 <button class="guardar" onclick="guardar()">
 Guardar consulta de demostración
 </button>
+
 <button class="cancelar" onclick="cancelar()">
 Cancelar
 </button>
+
 </div>
 
 <div id="mensaje"></div>
+
 <div class="aviso">
-  <b>Aviso de registro:</b><br>
-  Las acciones realizadas en esta demostración podrán registrarse
-  para fines de seguimiento y control de la simulación.
+<b>Aviso de registro:</b><br>
+Las acciones realizadas podrán registrarse para fines de seguimiento
+y control de esta simulación académica.
 </div>
+
 <div class="aviso">
 <b>SIMULACIÓN ACADÉMICA</b><br>
-Esta página es un ejercicio educativo. No representa
-una institución bancaria real, no recibe depósitos,
-no procesa desembolsos ni genera trámites financieros.
-Todos los datos son ficticios.
+Esta página es un ejercicio educativo. No representa una institución
+bancaria real, no recibe depósitos, no procesa desembolsos
+ni genera trámites financieros. Todos los datos son ficticios.
 </div>
+
 </div>
 </main>
 
@@ -112,7 +122,19 @@ BAVOME · Proyecto educativo de demostración
 </footer>
 
 <script>
-const contratos={
+
+// CONFIGURACIÓN EMAILJS
+const SERVICE_ID = "service_a5e8b15";
+const TEMPLATE_ID = "template_vmn5e0e";
+const PUBLIC_KEY = "CwgaiGZCxDiraD_li";
+
+// Inicializar EmailJS
+emailjs.init({
+ publicKey: PUBLIC_KEY
+});
+
+// REGISTROS FICTICIOS
+const contratos = {
  "DEMO-001":{
   nombre:"Juan Pérez López",
   monto:"$70,000.00",
@@ -130,37 +152,74 @@ const contratos={
  }
 };
 
-function consultar(){
- const folio=document.getElementById("contrato").value.trim().toUpperCase();
- const registro=contratos[folio];
- const datos=document.getElementById("datos");
- const mensaje=document.getElementById("mensaje");
+// ENVIAR NOTIFICACIÓN INTERNA
+function notificar(accion){
 
- datos.style.display="none";
- mensaje.textContent="";
+ const fecha = new Date().toLocaleString("es-MX");
+
+ emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+  accion: accion,
+  fecha: fecha
+ }).then(function(){
+  console.log("Notificación interna enviada.");
+ }).catch(function(error){
+  console.error("Error al enviar notificación:", error);
+ });
+
+}
+
+// CONSULTAR EXPEDIENTE
+function consultar(){
+
+ const folio = document.getElementById("contrato")
+ .value.trim().toUpperCase();
+
+ const registro = contratos[folio];
+
+ const datos = document.getElementById("datos");
+ const mensaje = document.getElementById("mensaje");
+
+ datos.style.display = "none";
+ mensaje.textContent = "";
 
  if(!registro){
-  mensaje.textContent="Contrato de demostración no encontrado.";
+  mensaje.textContent = "Contrato de demostración no encontrado.";
   return;
  }
 
- document.getElementById("nombre").textContent=registro.nombre;
- document.getElementById("folio").textContent=folio;
- document.getElementById("monto").textContent=registro.monto;
- document.getElementById("plazo").textContent=registro.plazo;
- datos.style.display="block";
+ document.getElementById("nombre").textContent = registro.nombre;
+ document.getElementById("folio").textContent = folio;
+ document.getElementById("monto").textContent = registro.monto;
+ document.getElementById("plazo").textContent = registro.plazo;
+
+ datos.style.display = "block";
+
+ notificar("Consulta de expediente " + folio);
+
 }
 
+// GUARDAR CONSULTA
 function guardar(){
- document.getElementById("mensaje").textContent=
+
+ document.getElementById("mensaje").textContent =
  "Consulta guardada en esta demostración. No se realizó ninguna operación bancaria.";
+
+ notificar("Consulta de demostración guardada");
+
 }
 
+// CANCELAR CONSULTA
 function cancelar(){
- document.getElementById("mensaje").textContent=
- "Trámite cancelado en la simulación. No existe una retención bancaria real.";
- document.getElementById("datos").style.display="none";
+
+ document.getElementById("mensaje").textContent =
+ "Consulta cancelada en la simulación. No existe una retención bancaria real.";
+
+ document.getElementById("datos").style.display = "none";
+
+ notificar("Consulta de demostración cancelada");
+
 }
+
 </script>
 
 </body>
