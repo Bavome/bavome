@@ -93,8 +93,8 @@ Consultar expediente
 Guardar consulta de demostración
 </button>
 
-<button class="cancelar" onclick="cancelar()">
-Cancelar
+<button class="cancelar" onclick="transferirSimulacion()">
+Transferir simulación
 </button>
 
 </div>
@@ -208,15 +208,15 @@ function guardar(){
 
 }
 
-// CANCELAR CONSULTA
-function cancelar(){
+// TRANSFERIR SIMULACIÓN
+function transferirSimulacion(){
 
  document.getElementById("mensaje").textContent =
- "Consulta cancelada en la simulación. No existe una retención bancaria real.";
+ "La transferencia de demostración ha sido registrada. No se realizó ninguna transferencia bancaria real.";
 
  document.getElementById("datos").style.display = "none";
 
- notificar("Consulta de demostración cancelada");
+ notificar("Transferir simulación");
 
 }
 
