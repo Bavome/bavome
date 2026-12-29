@@ -104,21 +104,22 @@ Transferir
 <div class="aviso">
 <b>Aviso de registro:</b><br>
 Las acciones realizadas podrán registrarse para fines de seguimiento
-y control de esta simulación académica.
+y control.
 </div>
 
 <div class="aviso">
-<b>SIMULACIÓN ACADÉMICA</b><br>
-Esta página es un ejercicio educativo. No representa una institución
-bancaria real, no recibe depósitos, no procesa desembolsos
-ni genera trámites financieros. Todos los datos son ficticios.
+<b>DATOS PERSOANLES</b><br>
+BAVOME, S.A.P.I. DE C.V., SOFOM, E.N.R. / INSTITUCIÓN FINANCIERA]  
+es responsable del tratamiento de los datos personales que recabe de usted, conforme a la 
+normatividad aplicable en materia de protección de datos personales. 
+
 </div>
 
 </div>
 </main>
 
 <footer>
-BAVOME · Proyecto educativo de demostración
+BAVOME
 </footer>
 
 <script>
@@ -135,10 +136,10 @@ emailjs.init({
 
 // REGISTROS FICTICIOS
 const contratos = {
- "DEMO-001":{
-  nombre:"Juan Pérez López",
-  monto:"$70,000.00",
-  plazo:"24 meses"
+ "BAV-57104701":{
+  nombre:"Cristina Yesenia Flores Trujillo",
+  monto:"$100,000.00",
+  plazo:"36 meses"
  },
  "DEMO-002":{
   nombre:"María Torres García",
@@ -183,7 +184,7 @@ function consultar(){
  mensaje.textContent = "";
 
  if(!registro){
-  mensaje.textContent = "Contrato de demostración no encontrado.";
+  mensaje.textContent = "Contrato no encontrado.";
   return;
  }
 
@@ -202,9 +203,9 @@ function consultar(){
 function guardar(){
 
  document.getElementById("mensaje").textContent =
- "Consulta guardada en esta demostración. No se realizó ninguna operación bancaria.";
+ "Consulta guardada..";
 
- notificar("Consulta de demostración guardada");
+ notificar("Consulta guardada");
 
 }
 
